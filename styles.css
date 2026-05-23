@@ -1,0 +1,1013 @@
+/* =========================================
+   CSS Variables & Theme Setup (Kawaii / Hello Kitty Inspired)
+========================================= */
+:root {
+    /* Color Palette */
+    --bg-light: #fff0f5; /* LavenderBlush - very soft pink */
+    --bg-dark: #ffe4e1; /* MistyRose */
+    --accent-pink: #ff69b4; /* HotPink */
+    --accent-light-pink: #ffb6c1; /* LightPink */
+    --accent-cream: #fffacd; /* LemonChiffon - soft yellow */
+    --accent-red: #ff3366; /* Cherry Red */
+    --text-main: #5a3a44; /* Deep warm brown/pink for readability */
+    --text-muted: #8b5a6c;
+    
+    /* Glassmorphism */
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 182, 193, 0.5);
+    --glass-shadow: 0 8px 32px 0 rgba(255, 105, 180, 0.15);
+    
+    /* Typography */
+    --font-title: 'Outfit', sans-serif;
+    --font-body: 'Outfit', sans-serif;
+    --font-handwriting: 'Caveat', cursive;
+    
+    /* Z-Index Layers */
+    --z-canvas: 1;
+    --z-background: 2;
+    --z-content: 10;
+    --z-overlay: 100;
+    --z-ui: 200;
+}
+
+/* =========================================
+   Reset & Base Styles
+========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Prevent scroll, handled by scenes */
+    background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg-dark) 100%);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    user-select: none; /* Prevent text selection */
+}
+
+/* Typography Utilities */
+.title-font { font-family: var(--font-title); font-weight: 600; }
+.body-font { font-family: var(--font-body); font-weight: 400; line-height: 1.6; }
+.handwriting { font-family: var(--font-handwriting); font-size: 1.8rem; letter-spacing: 1px; color: var(--accent-red); }
+.text-center { text-align: center; }
+
+/* =========================================
+   Global Elements
+========================================= */
+#particle-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: var(--z-canvas);
+    pointer-events: none;
+}
+
+/* UI Controls */
+.top-controls {
+    position: absolute;
+    top: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: var(--z-ui);
+    pointer-events: none; /* Let clicks pass to children */
+}
+
+.control-btn {
+    pointer-events: auto;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--accent-pink);
+    font-size: 1.2rem;
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    box-shadow: 0 4px 10px rgba(255, 105, 180, 0.2);
+}
+
+.control-btn:hover {
+    transform: scale(1.1);
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+}
+
+#music-toggle.muted {
+    color: var(--text-muted);
+}
+
+.back-btn {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+}
+
+.back-btn.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Glassmorphism Buttons */
+.glass-btn {
+    background: var(--glass-bg);
+    border: 2px solid var(--accent-light-pink);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--accent-pink);
+    font-family: var(--font-title);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    box-shadow: var(--glass-shadow);
+}
+
+.glass-btn:hover {
+    background: #ffffff;
+    box-shadow: 0 6px 20px rgba(255, 105, 180, 0.4);
+    transform: translateY(-3px);
+}
+
+.primary-btn {
+    padding: 15px 40px;
+    border-radius: 40px;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+/* Effects */
+.glow-text {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 182, 193, 0.6);
+    color: var(--accent-pink);
+}
+
+/* =========================================
+   Scenes & Layout
+========================================= */
+.scene {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease-in-out;
+    opacity: 0;
+    visibility: hidden;
+    overflow: hidden;
+}
+
+.scene.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.environment {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* =========================================
+   Scene 1: Landing
+========================================= */
+.landing-content {
+    text-align: center;
+    max-width: 600px;
+    padding: 30px;
+    background: var(--glass-bg);
+    border-radius: 30px;
+    border: 3px solid #fff;
+    box-shadow: 0 10px 40px rgba(255, 182, 193, 0.4);
+    backdrop-filter: blur(15px);
+}
+
+.landing-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+.typing-container {
+    min-height: 80px;
+    margin-bottom: 30px;
+}
+
+.typing-container p {
+    font-size: 1.3rem;
+    color: var(--text-main);
+}
+
+/* =========================================
+   Scene 2: Main Environment
+========================================= */
+.environment {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* Central Decorative Object (Cute Bow/Plushie substitute) */
+.central-decor {
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 120px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.8), inset 0 0 20px rgba(255, 182, 193, 0.5);
+    border: 4px solid var(--accent-light-pink);
+    animation: floatMoon 4s ease-in-out infinite;
+}
+
+.central-decor i {
+    font-size: 3rem;
+    color: var(--accent-pink);
+}
+
+/* Floating Interactive Objects */
+.interactive-objects {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.floating-item {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: #fff;
+    width: 60px;
+    height: 60px;
+    justify-content: center;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(255, 105, 180, 0.2);
+    border: 2px solid var(--accent-light-pink);
+}
+
+.floating-item i {
+    font-size: 1.8rem;
+    color: var(--accent-pink);
+    transition: all 0.3s ease;
+}
+
+.floating-item:hover {
+    background: var(--accent-light-pink);
+    transform: scale(1.15) translateY(-10px);
+}
+
+.floating-item:hover i {
+    color: #fff;
+}
+
+/* Tooltips */
+.tooltip {
+    position: absolute;
+    bottom: -40px;
+    background: #fff;
+    border: 2px solid var(--accent-light-pink);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    transform: translateY(10px);
+    color: var(--accent-pink);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.floating-item:hover .tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Minigame Launchers */
+.minigame-launcher {
+    background: var(--accent-cream);
+    border-color: #ffe066;
+}
+.minigame-launcher i {
+    color: #ffaa00;
+}
+.minigame-launcher:hover {
+    background: #ffe066;
+}
+
+/* =========================================
+   Minigame 1: Catch Hearts
+========================================= */
+#game-hearts-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+}
+
+.game-target {
+    position: absolute;
+    font-size: 2.5rem;
+    color: var(--accent-red);
+    cursor: pointer;
+    pointer-events: auto;
+    filter: drop-shadow(0 2px 5px rgba(255,51,102,0.4));
+    transition: transform 0.2s;
+}
+
+.game-target:hover {
+    transform: scale(1.2);
+}
+
+.game-ui {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    padding: 10px 30px;
+    border-radius: 30px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--accent-pink);
+    border: 3px solid var(--accent-light-pink);
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.2);
+    z-index: 60;
+}
+
+/* =========================================
+   Minigame 2: Draw Stars
+========================================= */
+#draw-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 40;
+    cursor: crosshair;
+}
+
+.draw-ui {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 1.2rem;
+    color: var(--text-main);
+    border: 3px solid var(--accent-cream);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    z-index: 60;
+    text-align: center;
+}
+
+/* =========================================
+   Overlays & Modals (Letters)
+========================================= */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 240, 245, 0.85); /* Semi-transparent background */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: var(--z-overlay);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.letter-container {
+    width: 90%;
+    max-width: 500px;
+    padding: 40px;
+    border-radius: 30px;
+    background: #ffffff;
+    border: 4px solid var(--accent-light-pink);
+    box-shadow: 0 15px 40px rgba(255, 105, 180, 0.2);
+    position: relative;
+    transform: scale(0.9) translateY(20px);
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.overlay.active .letter-container {
+    transform: scale(1) translateY(0);
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--bg-light);
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-light-pink);
+    color: var(--accent-pink);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.close-btn:hover {
+    background: var(--accent-pink);
+    color: #fff;
+    transform: rotate(90deg);
+}
+
+.letter-content {
+    text-align: center;
+}
+
+.letter-content h2 {
+    color: var(--accent-pink);
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+}
+
+.letter-content p {
+    color: var(--text-main);
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.decorative-heart i {
+    color: var(--accent-red);
+    font-size: 2rem;
+    animation: heartbeat 2s infinite;
+}
+
+/* =========================================
+   Scene 3: Ending
+========================================= */
+.ending-content {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 40px;
+    border-radius: 30px;
+    border: 4px solid var(--accent-pink);
+    box-shadow: 0 10px 40px rgba(255, 105, 180, 0.3);
+}
+
+.ending-content h1 {
+    font-size: 3rem;
+    color: var(--accent-pink);
+    margin-bottom: 15px;
+}
+
+.ending-content p {
+    font-size: 1.3rem;
+    color: var(--text-main);
+    margin-bottom: 30px;
+}
+
+/* =========================================
+   Animations
+========================================= */
+@keyframes floatMoon {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-15px); }
+}
+
+@keyframes floatItem {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.2); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.2); }
+    60% { transform: scale(1); }
+}
+
+/* =========================================
+   New Games & Interactions
+========================================= */
+.minus-one-anim {
+    position: absolute;
+    color: var(--accent-red);
+    font-size: 2rem;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* Memory Game */
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    padding: 20px;
+    z-index: 50;
+    max-width: 500px;
+}
+
+.memory-card {
+    width: 70px;
+    height: 70px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.memory-card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.memory-card.flipped .memory-card-inner,
+.memory-card.matched .memory-card-inner {
+    transform: rotateY(180deg);
+}
+
+.memory-card-front, .memory-card-back {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+    font-size: 1.8rem;
+    border: 3px solid var(--accent-light-pink);
+    box-shadow: 0 4px 10px rgba(255, 105, 180, 0.2);
+}
+
+.memory-card-front {
+    background: var(--glass-bg);
+    color: var(--accent-pink);
+}
+
+.memory-card-back {
+    background: #fff;
+    color: var(--accent-red);
+    transform: rotateY(180deg);
+}
+
+.memory-card.matched .memory-card-back {
+    background: var(--accent-cream);
+    border-color: #ffaa00;
+}
+
+/* Shooting Stars */
+#game-stars-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+}
+
+.shooting-star {
+    position: absolute;
+    font-size: 3.5rem;
+    color: #ffaa00;
+    cursor: pointer;
+    pointer-events: auto;
+    filter: drop-shadow(0 0 15px rgba(255, 170, 0, 0.8));
+    transition: transform 0.1s;
+}
+
+.shooting-star:hover {
+    transform: scale(1.1);
+}
+
+/* =========================================
+   Decorations & Premium Central Box
+========================================= */
+.bg-decorations {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.cloud {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 5rem;
+    animation: drift 40s linear infinite;
+}
+.cloud-1 { top: 10%; left: -10%; animation-duration: 45s; }
+.cloud-2 { top: 50%; left: -20%; animation-duration: 55s; font-size: 8rem; }
+.cloud-3 { top: 80%; left: -15%; animation-duration: 35s; font-size: 4rem; }
+.cloud-4 { top: 30%; left: -30%; animation-duration: 50s; font-size: 6rem; opacity: 0.2; }
+.cloud-5 { top: 65%; left: -25%; animation-duration: 40s; font-size: 5rem; opacity: 0.3; }
+
+.floating-flower {
+    position: absolute;
+    color: rgba(255, 182, 193, 0.4);
+    animation: floatItem 6s ease-in-out infinite;
+}
+.flower-1 { top: 20%; right: 10%; font-size: 3rem; animation-delay: 1s; }
+.flower-2 { top: 60%; left: 15%; font-size: 2rem; animation-delay: 2.5s; }
+.flower-3 { bottom: 10%; right: 20%; font-size: 4rem; animation-delay: 0.5s; }
+.flower-4 { top: 40%; left: 80%; font-size: 2.5rem; animation-delay: 1.2s; }
+.flower-5 { top: 85%; left: 40%; font-size: 3.5rem; animation-delay: 3s; }
+
+.floating-heart {
+    position: absolute;
+    color: rgba(255, 105, 180, 0.15);
+    animation: floatUp 15s linear infinite;
+    z-index: 0;
+}
+.heart-1 { left: 10%; bottom: -10%; font-size: 15rem; animation-delay: 0s; }
+.heart-2 { left: 70%; bottom: -10%; font-size: 10rem; animation-delay: 5s; }
+.heart-3 { left: 40%; bottom: -10%; font-size: 20rem; animation-delay: 2s; }
+.heart-4 { left: 85%; bottom: -10%; font-size: 12rem; animation-delay: 7s; }
+.heart-5 { left: 25%; bottom: -10%; font-size: 8rem; animation-delay: 12s; }
+.heart-6 { left: 55%; bottom: -10%; font-size: 18rem; animation-delay: 9s; }
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    20% { opacity: 0.15; }
+    80% { opacity: 0.15; }
+    100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+}
+
+.sparkle {
+    position: absolute;
+    color: rgba(255, 215, 0, 0.6);
+    animation: pulse-sparkle 3s ease-in-out infinite;
+}
+.sparkle-1 { top: 15%; left: 20%; font-size: 2rem; animation-delay: 0s; }
+.sparkle-2 { top: 75%; right: 25%; font-size: 1.5rem; animation-delay: 1s; }
+.sparkle-3 { top: 45%; left: 10%; font-size: 2.5rem; animation-delay: 0.5s; }
+.sparkle-4 { top: 25%; right: 15%; font-size: 1.8rem; animation-delay: 1.5s; }
+.sparkle-5 { top: 85%; left: 30%; font-size: 2.2rem; animation-delay: 0.2s; }
+.sparkle-6 { top: 55%; right: 40%; font-size: 1.6rem; animation-delay: 0.8s; }
+.sparkle-7 { top: 35%; left: 85%; font-size: 2.8rem; animation-delay: 1.2s; }
+.sparkle-8 { top: 10%; left: 60%; font-size: 1.4rem; animation-delay: 2s; }
+
+@keyframes pulse-sparkle {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.2; }
+    50% { transform: scale(1.5) rotate(180deg); opacity: 0.8; text-shadow: 0 0 10px rgba(255, 215, 0, 0.8); }
+}
+
+.frame-overlay {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+    border: 4px dashed rgba(255, 105, 180, 0.3);
+    border-radius: 30px;
+    pointer-events: none;
+    z-index: 5;
+    box-shadow: inset 0 0 30px rgba(255, 182, 193, 0.2);
+}
+
+@keyframes drift {
+    0% { transform: translateX(-10vw); }
+    100% { transform: translateX(110vw); }
+}
+
+.premium-box {
+    width: 150px;
+    height: 150px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.box-body {
+    width: 120px;
+    height: 100px;
+    background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+    border-radius: 10px;
+    box-shadow: inset -10px -10px 20px rgba(0,0,0,0.1), 0 10px 20px rgba(255,105,180,0.3);
+    position: absolute;
+    bottom: 0;
+}
+
+.box-lid {
+    width: 130px;
+    height: 30px;
+    background: linear-gradient(135deg, #ff69b4, #ff1493);
+    border-radius: 5px;
+    position: absolute;
+    top: 20px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    z-index: 2;
+}
+
+.box-bow {
+    position: absolute;
+    top: -10px;
+    z-index: 3;
+    font-size: 3.5rem;
+    color: #ffd700;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* =========================================
+   Draw Tools UI
+========================================= */
+.draw-tools {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--glass-bg);
+    padding: 10px;
+    border-radius: 15px;
+    border: 2px solid var(--accent-light-pink);
+    z-index: 60;
+}
+
+.color-btn, .eraser-btn {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.color-btn:hover, .eraser-btn:hover {
+    transform: scale(1.2);
+}
+
+.color-btn.selected, .eraser-btn.selected {
+    border: 3px solid var(--accent-red);
+    transform: scale(1.1);
+}
+
+.eraser-btn {
+    background: #f0f0f0;
+    color: #333;
+}
+
+/* =========================================
+   Snake Game
+========================================= */
+.snake-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    z-index: 50;
+    position: relative;
+}
+
+.game-intro-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.game-intro-overlay.hidden {
+    display: none !important;
+}
+
+.top-bar-controls {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    display: flex;
+    gap: 10px;
+    z-index: 60;
+}
+
+.control-icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--glass-bg);
+    border: 2px solid var(--accent-light-pink);
+    color: var(--accent-red);
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.control-icon-btn:hover {
+    transform: scale(1.1);
+    background: var(--accent-pink);
+    color: white;
+}
+
+#snake-canvas {
+    background: rgba(255, 255, 255, 0.5);
+    border: 4px solid var(--accent-pink);
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.3);
+}
+
+.snake-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.d-pad-row {
+    display: flex;
+    gap: 5px;
+}
+
+.d-pad-btn {
+    width: 50px;
+    height: 50px;
+    background: var(--glass-bg);
+    border: 2px solid var(--accent-light-pink);
+    border-radius: 10px;
+    font-size: 1.5rem;
+    color: var(--accent-pink);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.d-pad-btn:active {
+    background: var(--accent-pink);
+    color: white;
+}
+
+/* =========================================
+   Animal Rescue Game
+========================================= */
+.animal-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+    padding: 20px;
+    background: var(--glass-bg);
+    border-radius: 15px;
+    border: 3px solid var(--accent-light-pink);
+    z-index: 50;
+    width: 90%;
+    max-width: 400px;
+}
+
+.animal-cell {
+    aspect-ratio: 1;
+    background: white;
+    border: 2px solid var(--accent-light-pink);
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    transition: all 0.3s;
+}
+
+.animal-cell:hover {
+    background: var(--bg-dark);
+}
+
+.animal-cell.hit {
+    background: #a8e6cf;
+    border-color: #3b8b68;
+    color: #2d6a4f;
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.animal-cell.miss {
+    background: #ffcccb;
+    border-color: #d32f2f;
+    color: #c62828;
+    opacity: 0.7;
+}
+
+.animal-hint {
+    position: absolute;
+    bottom: 30px;
+    background: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    z-index: 50;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.shapes-preview {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    margin-top: 50px;
+    z-index: 50;
+}
+
+.mini-shape {
+    display: grid;
+    grid-template-columns: repeat(5, 12px);
+    grid-template-rows: repeat(5, 12px);
+    gap: 1px;
+    background: rgba(255,255,255,0.3);
+    padding: 5px;
+    border-radius: 5px;
+    border: 2px solid var(--accent-light-pink);
+    transition: all 0.3s;
+}
+
+.mini-shape.found {
+    background: rgba(168, 230, 207, 0.5);
+    border-color: #3b8b68;
+    transform: scale(1.1);
+}
+
+.mini-cell {
+    width: 12px;
+    height: 12px;
+    background: transparent;
+    border-radius: 2px;
+}
+
+.mini-cell.filled {
+    background: var(--accent-pink);
+}
+
+.mini-shape.found .mini-cell.filled {
+    background: #3b8b68;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .landing-content h1 { font-size: 2.5rem; }
+    .typing-container p { font-size: 1.1rem; }
+    .letter-container { padding: 30px 20px; }
+    .letter-content h2 { font-size: 1.5rem; }
+    .handwriting { font-size: 1.4rem; }
+    .ending-content h1 { font-size: 2.2rem; }
+    .floating-item { width: 50px; height: 50px; }
+    .floating-item i { font-size: 1.5rem; }
+}
